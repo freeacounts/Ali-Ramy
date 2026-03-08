@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>رامي تحبني</title>
+<style>
+body{
+  margin:0;
+  font-family:Arial;
+  background:#020617;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  overflow:hidden;
+}
+
+/* مربع الرمز */
+.key-box{
+  width:280px;
+  max-width:90%;
+  background:rgba(17,24,39,0.9);
+  padding:30px 20px;
+  border-radius:20px;
+  text-align:center;
+  box-shadow:0 0 15px #38bdf8;
+  position:relative;
+}
+.key-box input{
+  padding:10px;
+  border-radius:10px;
+  border:none;
+  outline:none;
+  width:80%;
+  margin-bottom:15px;
+  text-align:center;
+  font-size:16px;
+  color:#88ccff; /* سماوي */
+  background:linear-gradient(120deg, #88ccff33,#bb88ff33);
+  text-shadow: 0 0 5px #88ccff,0 0 10px #bb88ff;
+}
+.key-box button{
+  padding:10px 20px;
+  border:none;
+  border-radius:10px;
+  background:#38bdf8;
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+  font-size:16px;
+}
+.error-msg{
+  color:#ff5555;
+  margin-top:10px;
+  display:none;
+}
+.countdown{
+  position:absolute;
+  bottom:10px;
+  left:10px;
+  width:40px;
+  height:40px;
+  border-radius:50%;
+  border:3px solid #22c55e;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:bold;
+  color:white;
+  font-size:18px;
+  display:none;
+  animation:glow 1s infinite alternate;
+}
+@keyframes glow{
+  0%{box-shadow:0 0 5px #22c55e;}
+  100%{box-shadow:0 0 15px #22c55e;}
+}
+
+/* مربع رامي تحبني */
+.ramy-box{
+  width:300px;
+  max-width:90%;
+  background:rgba(17,24,39,0.9);
+  padding:30px 20px;
+  border-radius:20px;
+  text-align:center;
+  font-size:22px;
+  font-weight:bold;
+  color:white;
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  display:none;
+  border:6px solid;
+  animation:rainbowBorder 3s linear infinite;
+}
+@keyframes rainbowBorder{
+  0%{border-color:red;}
+  14%{border-color:orange;}
+  28%{border-color:yellow;}
+  42%{border-color:green;}
+  57%{border-color:blue;}
+  71%{border-color:indigo;}
+  85%{border-color:violet;}
+  100%{border-color:red;}
+}
+
+/* أزرار نعم ولا */
+.ramy-buttons{
+  display:flex;
+  justify-content:space-between;
+  margin-top:20px;
+}
+.ramy-buttons button{
+  width:80px;
+  padding:10px;
+  border:none;
+  border-radius:50%;
+  background:#38bdf8;
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+  font-size:16px;
+}
+
+/* واجهة نعم */
+.yes-box, .no-box{
+  width:300px;
+  max-width:90%;
+  background:rgba(17,24,39,0.9);
+  padding:30px 20px;
+  border-radius:20px;
+  text-align:center;
+  font-size:20px;
+  font-weight:bold;
+  color:white;
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  display:none;
+  border:6px solid;
+  animation:rainbowBorder 3s linear infinite;
+}
+.back-btn{
+  position:absolute;
+  bottom:10px;
+  right:10px;
+  width:35px;
+  height:35px;
+  border-radius:50%;
+  background:#38bdf8;
+  color:white;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:bold;
+  cursor:pointer;
+  font-size:18px;
+}
+
+/* مؤثرات الألعاب النارية */
+.firework{
+  position:absolute;
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:red;
+  animation:fireworkAnim 1s ease-out forwards;
+}
+@keyframes fireworkAnim{
+  0%{opacity:1; transform:translate(0,0) scale(1);}
+  100%{opacity:0; transform:translate(var(--x),var(--y)) scale(2);}
+}
+
+@media(max-width:768px){
+  .key-box,.ramy-box,.yes-box,.no-box{width:90%;}
+  .ramy-buttons button{width:60px; height:60px;}
+  .back-btn{width:30px; height:30px;}
+}
+</style>
+</head>
+<body>
+
+<!-- مربع الرمز -->
+<div class="key-box" id="keyBox">
+  <h2>أدخل الرمز</h2>
+  <input type="password" id="keyInput" placeholder="Password">
+  <br>
+  <button onclick="checkKey()">دخول</button>
+  <div class="error-msg" id="errorMsg">رمز خاطئ!</div>
+  <div class="countdown" id="countdownKey">3</div>
+</div>
+
+<!-- مربع رامي تحبني -->
+<div class="ramy-box" id="ramyBox">
+  رامي تحبني
+  <div class="ramy-buttons">
+    <button onclick="showYes()">نعم</button>
+    <button onclick="showNo()">لا</button>
+  </div>
+</div>
+
+<!-- واجهة نعم -->
+<div class="yes-box" id="yesBox">
+  أنا هم أحبك
+  <div class="back-btn" onclick="backToRamy()">↩</div>
+</div>
+
+<!-- واجهة لا -->
+<div class="no-box" id="noBox">
+  في عيع أنا أصلا أكرهك
+  <div class="back-btn" onclick="backToRamy()">↩</div>
+</div>
+
+<script>
+const correctKey = "ramy";
+const keyBox = document.getElementById("keyBox");
+const errorMsg = document.getElementById("errorMsg");
+const ramyBox = document.getElementById("ramyBox");
+const countdownKey = document.getElementById("countdownKey");
+const yesBox = document.getElementById("yesBox");
+const noBox = document.getElementById("noBox");
+
+function checkKey(){
+  const input = document.getElementById("keyInput").value;
+  if(input === correctKey){
+    errorMsg.style.display="none";
+    keyBox.classList.add("green");
+    countdownKey.style.display="flex";
+    let count = 3;
+    countdownKey.innerText = count;
+    let interval = setInterval(()=>{
+      count--;
+      if(count>0){
+        countdownKey.innerText=count;
+      }else{
+        clearInterval(interval);
+        countdownKey.style.display="none";
+        keyBox.style.display="none";
+        ramyBox.style.display="block";
+      }
+    },1000);
+  }else{
+    errorMsg.style.display="block";
+    keyBox.classList.add("red");
+    setTimeout(()=>{ keyBox.classList.remove("red"); },500);
+  }
+}
+
+function showYes(){
+  ramyBox.style.display="none";
+  yesBox.style.display="block";
+  createFireworks();
+}
+function showNo(){
+  ramyBox.style.display="none";
+  noBox.style.display="block";
+}
+
+function backToRamy(){
+  yesBox.style.display="none";
+  noBox.style.display="none";
+  ramyBox.style.display="block";
+}
+
+// مؤثرات ألعاب نارية
+function createFireworks(){
+  for(let i=0;i<30;i++){
+    let fire = document.createElement("div");
+    fire.className="firework";
+    let x = (Math.random()-0.5)*300 + "px";
+    let y = (Math.random()-0.5)*300 + "px";
+    fire.style.setProperty("--x",x);
+    fire.style.setProperty("--y",y);
+    document.body.appendChild(fire);
+    setTimeout(()=>fire.remove(),1000);
+  }
+}
+</script>
+
+</body>
+</html>
